@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: weather-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app                     # код проекта
+      - ./data:/app/data 
+
+    environment:
+      - DJANGO_SETTINGS_MODULE=weather_project.settings
+
+volumes:
+  db_data:

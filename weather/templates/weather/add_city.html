@@ -1,0 +1,21 @@
+{% extends "weather/base.html" %}
+{% block title %}Добавить город{% endblock %}
+
+{% block content %}
+<h1 style="font-size:28px;margin-bottom:12px;">Добавить город</h1>
+
+<div class="card" style="max-width:520px;">
+    <form method="POST">
+        {% csrf_token %}
+        <label>Название города</label><br>
+        {{ form.name }}<br><br>
+        <label>Страна (ISO)</label><br>
+        {{ form.country }}<br><br>
+        <input type="submit" value="Сохранить" class="btn btn-primary">
+    </form>
+    <p class="small" style="margin-top:10px;">Можно вводить в формате <code>Moscow, RU</code> — код страны автоматически будет использован.</p>
+</div>
+
+<a href="/" style="color:#4da3ff; display:inline-block; margin-top:10px;">← Назад</a>
+{% endblock %}
+

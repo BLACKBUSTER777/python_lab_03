@@ -1,0 +1,53 @@
+{% extends "weather/base.html" %}
+{% block title %}Города{% endblock %}
+
+{% block content %}
+<h1 style="font-size:28px;margin-bottom:12px;">Города</h1>
+
+<form method="GET" class="card" style="display:flex; gap:8px; align-items:center;">
+    <input type="text" name="q" placeholder="Поиск города..." value="{{ request.GET.q }}" style="flex:1;">
+    <input type="submit" value="Найти" class="btn btn-primary">
+    <a href="{% url 'add_city' %}" class="btn" style="margin-left:8px; background:#222; color:#fff;">+ Добавить</a>
+</form>
+
+<div class="card">
+    {% if cities %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Город</th>
+                    <th class="small">BLACK WEATHER</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for city in cities %}
+                <tr>
+                    <td>{{ city.name }}{% if city.country %} <span class="small">({{ city.country }})</span>{% endif %}</td>
+                    <td class="small actions" style="text-align:right;">
+                        <a href="{% url 'city_weather' city.id %}" class="btn btn-primary" title="Посмотреть погоду">Погода →</a>
+                        <a href="{% url 'city_delete' city.id %}" onclick="return confirm('Удалить город?')" class="btn btn-danger" title="Удалить">Удалить</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="small">Ничего не найдено.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3 style="margin-top:0;">Лог действий (последние)</h3>
+    {% if logs %}
+        <ul class="small">
+            {% for log in logs %}
+                <li>{{ log.created_at|date:"Y-m-d H:i" }} — {{ log.get_action_display }}{% if log.city %} — {{ log.city }}{% endif %} {% if log.message %} — {{ log.message }}{% endif %}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="small">Лог пуст.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+

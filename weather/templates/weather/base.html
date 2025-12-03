@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Погода{% endblock %}</title>
+
+    <style>
+        :root{
+            --bg:#0f0f10;
+            --card:#181818;
+            --muted:#9aa0a6;
+            --accent:#4da3ff;
+            --danger:#ff6b6b;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: #e6e6e6;
+        }
+        header {
+            background: #121214;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+        .logo { font-size: 24px; font-weight:700; color:#fff; text-decoration:none; }
+        .menu a { color: var(--muted); margin-left: 22px; text-decoration: none; }
+        .menu a:hover { color: var(--accent); }
+        .container { max-width: 1150px; margin: 0 auto; padding: 28px; }
+        .card { background: var(--card); padding: 18px; border-radius: 12px; margin-bottom: 18px; border:1px solid #222; }
+        input[type=text], select { padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f10; color:#fff; }
+        input[type=submit], .btn { padding:8px 12px; border-radius:10px; border:none; cursor:pointer; }
+        .btn-primary { background:var(--accent); color:#fff; }
+        .btn-danger { background:var(--danger); color:#fff; }
+        table { width:100%; border-collapse: collapse; }
+        th, td { padding:10px; text-align:left; border-bottom:1px solid #222; }
+        .small { font-size:13px; color:var(--muted); }
+        .icon { width:48px; }
+        .hour-box, .day-box { background:#101010; padding:10px; border-radius:8px; border:1px solid #222; text-align:center; }
+        .grid-4 { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+        .flex { display:flex; align-items:center; gap:12px; }
+        .actions .btn { margin-left:6px; }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header>
+    <a href="/" class="logo">Погода</a>
+    <nav class="menu">
+        <a href="/">Города</a>
+        <a href="/add/">Добавить город</a>
+    </nav>
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
